@@ -2,6 +2,7 @@ services:
   - type: web
     name: smvitm-scholarship-portal
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT app:app
     healthCheckPath: /healthz
@@ -13,9 +14,9 @@ services:
       - key: SCHOLARSHIP_SECRET_KEY
         generateValue: true
       - key: SCHOLARSHIP_DB_PATH
-        value: /var/data/scholarship.db
+        value: scholarship.db
       - key: SCHOLARSHIP_UPLOAD_DIR
-        value: /var/data/uploads
+        value: uploads
       - key: ADMIN_SIGNUP_CODE
         sync: false
       - key: SMTP_HOST
@@ -28,11 +29,3 @@ services:
         sync: false
       - key: SMTP_FROM
         sync: false
-    # NOTE: Persistent disks require a paid Render plan (Starter or higher).
-    # If deploying on Render's Free tier, remove the disk block below and change
-    # SCHOLARSHIP_DB_PATH to "scholarship.db" and SCHOLARSHIP_UPLOAD_DIR to "uploads"
-    # (data and uploads will reset on every redeploy/spin-down on the Free tier).
-    disk:
-      name: portal-data
-      mountPath: /var/data
-      sizeGB: 1
