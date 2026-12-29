@@ -1,0 +1,19 @@
+# Secrets and environment files
+.env
+.secret_key
+
+# Runtime database and uploaded files
+scholarship.db
+scholarship.db-journal
+scholarship.db-wal
+scholarship.db-shm
+uploads/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Backups and local reports (optional)
+app_backup.py
